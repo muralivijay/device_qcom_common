@@ -13,6 +13,10 @@ TARGET_USES_ION := true
 # since they are not used on 8998 and up
 TARGET_MOUNT_POINTS_SYMLINKS ?= false
 
+ifeq ($(AUDIO_FEATURE_ELLIPTIC_ULTRASOUND_SUPPORT),true)
+    $(call soong_config_set,qtiaudio,feature_elliptic_ultrasound,true)
+endif
+
 # SEPolicy
 ifneq ($(TARGET_EXCLUDE_QCOM_SEPOLICY),true)
 include device/qcom/sepolicy_vndr/SEPolicy.mk
